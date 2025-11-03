@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mot du jour — De ton humain préféré ♥️</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Georgia', 'Palatino', serif;
+    color: #2b2b2b;
+    transition: background 1s ease;
+    overflow: hidden;
+  }
+  .card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 600px;
+    text-align: center;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    animation: turnPage 1s ease;
+  }
+  h1 { font-size:22px; margin-bottom:20px; color:#c4746e; }
+  .message { font-size:28px; line-height:1.4; font-weight:bold; animation:fadeIn 1.5s ease; }
+  footer { margin-top:25px; font-size:14px; color:#7a6f63; }
+  .flower { position:absolute; width:60px; opacity:0.2; animation:floatFlowers 8s infinite alternate ease-in-out; }
+  .van { position:absolute; width:120px; bottom:10px; animation:moveVan 8s infinite alternate ease-in-out; }
+
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px);} to { opacity:1; transform:translateY(0);} }
+  @keyframes turnPage { from {transform:rotateY(15deg) scale(0.98); opacity:0;} to {transform:rotateY(0deg) scale(1); opacity:1;} }
+  @keyframes floatFlowers { from { transform: translateY(0px) rotate(0deg);} to { transform: translateY(-15px) rotate(15deg);} }
+  @keyframes moveVan { from { transform: translateX(0);} to { transform: translateX(20px);} }
+
+  #playMusic {
+    position:absolute; top:10px; right:10px; padding:6px 12px; border-radius:8px; border:none;
+    background:#d87c6a; color:white; cursor:pointer; opacity:0.7;
+  }
+  #playMusic:hover { opacity:1; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>🌸 Mot du jour 🌸</h1>
+  <div class="message" id="message">...</div>
+  <footer>De ton humain préféré ♥️</footer>
+
+  <!-- fleurs en SVG -->
+  <svg class="flower" style="top:20px; left:30px;" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="6" fill="#FFD1DC"/>
+    <path d="M32 10 C40 14, 50 18, 54 28 C46 34, 46 46, 36 50 C26 46, 20 36, 18 28 C22 18, 24 14, 32 10 Z" fill="#FFE7E9"/>
+  </svg>
+  <svg class="flower" style="top:80px; right:40px;" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="6" fill="#FFD1DC"/>
+    <path d="M32 10 C40 14, 50 18, 54 28 C46 34, 46 46, 36 50 C26 46, 20 36, 18 28 C22 18, 24 14, 32 10 Z" fill="#FFE7E9"/>
+  </svg>
+  <svg class="flower" style="top:150px; left:60px;" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="6" fill="#FFD1DC"/>
+    <path d="M32 10 C40 14, 50 18, 54 28 C46 34, 46 46, 36 50 C26 46, 20 36, 18 28 C22 18, 24 14, 32 10 Z" fill="#FFE7E9"/>
+  </svg>
+
+  <!-- van en SVG -->
+  <svg class="van" style="bottom:0; left:10px;" viewBox="0 0 64 32">
+    <rect x="2" y="6" width="44" height="18" rx="3" fill="#FFF8F5" stroke="#E7CFC4"/>
+    <circle cx="16" cy="24" r="3.2" fill="#D87C6A"/>
+    <circle cx="36" cy="24" r="3.2" fill="#D87C6A"/>
+    <rect x="40" y="10" width="12" height="10" fill="#FFD1DC"/>
+  </svg>
+
+</div>
+
+<!-- bouton musique -->
+<button id="playMusic">▶ Écouter</button>
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_e0e8b6b17b.mp3?filename=gentle-acoustic-guitar-116729.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const messages = [
+    'Tu es la meilleure petite copine du monde ♥️',
+    'Tu es tellement forte, pleine de courage !',
+    "On est si fiers de toi 💯",
+    'La fin sera spectaculaire 🎉',
+    'Passe une bonne journée 🌞',
+    'Je suis là si besoin ♥️',
+    'Tu es si belle 🤯',
+    'Pense à tes rêves ☁️',
+    'Prends du repos !!',
+    'Bon courage mon amour ♥️',
+    'Aie confiance en toi !',
+    'Chaque petit pas est un grand pas pour l’avenir 🦶',
+    'Tes “défauts” sont les plus belles choses que je rêve de voir tous les jours 💫',
+    'Ton sourire nous remplit de vitamines ❤️‍🔥',
+    'Imagine le regard de ton entourage une fois tes objectifs réalisés ! ✨',
+    'Rien n’est impossible 🫵',
+    'Tu es la plus belle merveille du monde ♥️'
+  ];
+
+  // mot du jour
+  const today = new Date();
+  const start = new Date(2025,0,1);
+  const diffDays = Math.floor((today - start)/(1000*60*60*24));
+  const index = diffDays % messages.length;
+  document.getElementById('message').textContent = messages[index];
+
+  // fond selon l'heure
+  const hour = today.getHours();
+  if(hour>=6 && hour<12) document.body.style.background='linear-gradient(180deg,#FFF8E1,#FFEAC1)';
+  else if(hour>=12 && hour<18) document.body.style.background='linear-gradient(180deg,#FFE0B2,#FFCC80)';
+  else document.body.style.background='linear-gradient(180deg,#D1C4E9,#B39DDB)';
+
+  // musique clic
+  const music = document.getElementById('bgMusic');
+  document.getElementById('playMusic').addEventListener('click',()=>{
+    music.volume=0.2; music.play();
+  });
+</script>
+</body>
+</html>
